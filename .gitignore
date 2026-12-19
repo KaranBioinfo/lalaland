@@ -5,6 +5,8 @@ Login and Setup Details.docx
 
 # Source video/media kept locally — the site streams video from Vimeo instead.
 *.mp4
+# ...except the one clip the v2 homepage plays (2 MB)
+!assets/media/video-1.mp4
 *.mov
 
 # OS / editor cruft

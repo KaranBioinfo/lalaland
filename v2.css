@@ -1,0 +1,215 @@
+/* lalaland.in v2 additions: photos, video, ideas, in-page comments.
+   Loads after style.css and reuses its tokens. Same quiet 13px document;
+   the media is the only thing allowed to be large. */
+
+.block { margin-top: 56px; }
+.block > h2 {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 22px; line-height: 1.3; margin: 0 0 18px; color: var(--ink);
+}
+.block .lede { color: var(--ink-2); margin: -8px 0 20px; line-height: var(--lh-prose); }
+
+/* Photos: a 2-up contact sheet; first photo spans full width as the lead image. */
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }
+.photo { margin: 0; }
+.photo:first-child { grid-column: 1 / -1; }
+.photo img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  background: #f3f3f3; border-radius: 2px;
+}
+.photo:first-child img { aspect-ratio: 3 / 2; }
+.photo figcaption, .video figcaption { color: var(--ink-3); margin-top: 8px; }
+
+/* Video */
+.videos { display: grid; gap: 28px; }
+.video { margin: 0; }
+.video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border-radius: 2px; }
+
+/* Ideas: plain list, the question is the heading */
+.ideas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.idea { padding: 16px 0 14px; border-bottom: 1px solid var(--rule); }
+.idea h3 { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.idea p { margin: 0; line-height: var(--lh-prose); color: var(--ink-2); }
+
+/* Writing list on the home page: comments sit under each row */
+#writing .post-list { list-style: none; padding: 0; margin: 0; }
+#writing .post-list li { flex-wrap: wrap; }
+#writing .post-list .cmt { flex-basis: 100%; margin-top: 0; }
+
+/* ---- Comments ---------------------------------------------------------- */
+.cmt { margin-top: 6px; }
+.cmt-toggle {
+  font: inherit; color: var(--ink-3); background: none; border: 0; padding: 2px 0;
+  cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.cmt-toggle:hover { color: var(--ink); text-decoration-color: var(--accent); }
+.cmt-toggle[aria-expanded="true"] { color: var(--ink); }
+.cmt-toggle:focus-visible, .cmt-form :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmt-panel {
+  margin: 10px 0 8px; padding: 2px 0 2px 16px; border-left: 2px solid var(--rule);
+}
+.cmt-panel:not([hidden]) { animation: cmt-open .18s ease-out; }
+@keyframes cmt-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cmt-panel:not([hidden]) { animation: none; } }
+
+.cmt-list { list-style: none; margin: 0; padding: 0; }
+.cmt-item { margin: 0 0 12px; }
+.cmt-item.is-pending { opacity: .55; }
+.cmt-meta { margin: 0; display: flex; gap: 10px; color: var(--ink-3); }
+.cmt-name { color: var(--ink); font-weight: 500; }
+.cmt-body { margin: 2px 0 0; line-height: var(--lh-prose); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmt-empty { color: var(--ink-3); margin: 0 0 10px; }
+
+.cmt-form { display: grid; gap: 4px; max-width: 520px; }
+.cmt-form label { color: var(--ink-2); margin-top: 6px; }
+.cmt-form input, .cmt-form textarea {
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 2px; padding: 7px 9px; width: 100%; box-sizing: border-box;
+}
+.cmt-form textarea { resize: vertical; min-height: 72px; line-height: var(--lh-ui); }
+.cmt-form input:focus, .cmt-form textarea:focus { border-color: var(--ink); }
+.cmt-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.cmt-actions button {
+  font: inherit; color: var(--paper); background: var(--ink); border: 0; border-radius: 2px;
+  padding: 7px 14px; cursor: pointer; min-height: 32px;
+}
+.cmt-actions button:hover { background: var(--accent); }
+.cmt-actions button:disabled { opacity: .5; cursor: default; }
+.cmt-status { color: var(--ink-3); }
+.cmt-note { color: var(--ink-3); font-size: 12px; margin: 10px 0 0; }
+.cmt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.essay-comments { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); }
+
+@media (max-width: 560px) {
+  .photos { grid-template-columns: 1fr 1fr; }
+  .photo:last-child { grid-column: 1 / -1; }
+  .photo:last-child img { aspect-ratio: 3 / 2; }
+
+  .block > h2 { font-size: 20px; }
+  .cmt-panel { padding-left: 12px; }
+}
+@media print { .cmt, .essay-comments, .videos { display: none; } }
+
+/* =========================================================================
+   Review pass (10 Dec): sharper type scale, calmer rhythm, media treatment,
+   comment chips, dark mode, reduced motion. Overrides only; tokens from style.css.
+   ========================================================================= */
+:root { --size: 14px; --lh-ui: 1.55; --lh-prose: 1.72; --tint: #f4f4f5; --media-bg: #e9e9ec; --radius: 6px; }
+
+/* Nav: sentence case, no tracking, tighter and sharper */
+.nav a { text-transform: none; letter-spacing: -0.005em; font-size: 14px; font-weight: 500; }
+
+/* Rhythm: one 72px step between sections, titles a clear size up */
+.block { margin-top: 72px; }
+.block > h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 20px; }
+.block .lede { margin-top: -10px; }
+
+/* Photos: rounded frame, caption tight under, faint zoom on hover */
+.photos { gap: 32px 14px; }
+.photo img { background: var(--media-bg); border-radius: var(--radius); transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; }
+.photo:first-child img { object-position: 50% 22%; }
+
+.photo:hover img { filter: brightness(1.03) saturate(1.05); }
+.photo figcaption, .video figcaption { font-size: 13px; line-height: 1.45; margin-top: 10px; }
+
+/* Video: same radius, placeholder gets a real play affordance */
+.video video { border-radius: var(--radius); background: #000; }
+.video-empty { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--media-bg); }
+.video-empty img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+.play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+  border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.play::after { content: ""; position: absolute; left: 22px; top: 18px; border-style: solid;
+  border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #222; }
+
+/* Ideas: the question gets real weight; each idea is a calm block with a hairline */
+.ideas { border-top: 0; display: grid; gap: 12px; }
+.idea { border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px 14px; transition: border-color .2s; }
+.idea:hover, .idea:focus-within { border-color: var(--ink); }
+.idea h3 { font-size: 17px; line-height: 1.35; letter-spacing: -0.012em; margin-bottom: 6px; }
+.idea p { font-size: 14px; }
+.idea .cmt { margin-top: 10px; }
+
+/* Writing index: one dense line per essay; the comment chip sits after the year */
+#writing .post-list li { align-items: baseline; gap: 0 10px; padding: 5px 0; }
+#writing .post-list li > a { font-weight: 500; }
+#writing .post-list .cmt { display: contents; }
+#writing .post-list .cmt-toggle { order: 4; }
+#writing .post-list .cmt-panel { order: 5; flex-basis: 100%; }
+
+/* Comment chip */
+.cmt-toggle {
+  display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+  font-size: 12px; line-height: 1; color: var(--ink-2); padding: 5px 9px; min-height: 24px;
+  border: 1px solid var(--rule); border-radius: 999px; transition: color .15s, border-color .15s, background-color .15s;
+}
+.cmt-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.cmt-toggle[aria-expanded="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.cmt-toggle.has-n .cmt-n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cmt-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmt-panel { border-left-color: var(--ink); margin-top: 12px; }
+.cmt-panel:not([hidden]) { animation: cmt-open .22s cubic-bezier(.2,.7,.2,1); transform-origin: top; }
+@keyframes cmt-open { from { opacity: 0; transform: translateY(-6px) scaleY(.97); } to { opacity: 1; transform: none; } }
+.cmt-form input, .cmt-form textarea { border-radius: var(--radius); background: var(--paper); transition: border-color .15s, box-shadow .15s; }
+.cmt-form input:focus, .cmt-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.cmt-actions button { border-radius: 999px; padding: 7px 16px; }
+.cmt-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmt-item { padding-bottom: 10px; border-bottom: 1px solid var(--tint); }
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8e8ea; --ink-2: #b4b4ba; --ink-3: #9a9aa2; --rule: #3a3a40; --paper: #141416;
+          --accent: #8aa8ff; --tint: #1f1f23; --media-bg: #232327; color-scheme: dark; }
+  .play { background: rgba(20,20,22,.9); }
+  .play::after { border-left-color: #e8e8ea; }
+  img[src$=".svg"] { opacity: .5; }
+}
+
+/* Reduced motion: no transitions, no reveal */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 560px) {
+  .block { margin-top: 56px; }
+  .block > h2 { font-size: 24px; }
+  .idea { padding: 16px 16px 12px; }
+  .idea h3 { font-size: 16px; }
+  #writing .post-list .leader { display: none; }
+  #writing .post-list li { flex-wrap: wrap; }
+}
+
+/* Review pass follow-ups: keep the Work/Study rows on one line; placeholder poster stays quiet behind the play button */
+.rows, .roles { font-size: 13px; }
+.video-empty img { opacity: .25; }
+
+/* =========================================================================
+   Layout v3 (18 Dec): ~15% white on the left, text ~45%, photos and video ~40%
+   on the right, scrolling alongside the text. Home page only. Photos shown whole.
+   ========================================================================= */
+body.home .container { max-width: none; padding-left: 15vw; padding-right: 3vw; }
+body.home .layout { display: grid; grid-template-columns: 45fr 37fr; gap: 0 5vw; align-items: start; }
+body.home .col-text { min-width: 0; max-width: 760px; }
+body.home .col-media { min-width: 0; padding-top: 72px; }
+body.home .col-media .block { margin-top: 0; margin-bottom: 56px; }
+body.home .col-media .photos { grid-template-columns: 1fr; gap: 36px; }
+body.home .col-media .photo:first-child { grid-column: auto; }
+body.home .col-media .photo img,
+body.home .col-media .photo:first-child img { aspect-ratio: auto; object-fit: contain; width: auto; max-width: 100%; max-height: 85vh; height: auto; }
+body.home .col-media .photo:last-child img { aspect-ratio: auto; }
+@media (max-width: 960px) {
+  body.home .container { padding-left: 20px; padding-right: 20px; max-width: 680px; }
+  body.home .layout { grid-template-columns: 1fr; }
+  body.home .col-media { padding-top: 0; margin-top: 56px; }
+  body.home .col-media .photo img { max-height: 75vh; }
+}
+
+/* Essays open in place on the home page (18 Dec) */
+#writing .post-list .essay-toggle { cursor: pointer; }
+#writing .post-list .essay-toggle::after { content: " +"; color: var(--ink-3); font-weight: 400; }
+#writing .post-list .essay-toggle[aria-expanded="true"]::after { content: " \2212"; }
+#writing .essay-inline { flex-basis: 100%; margin: 12px 0 28px; padding: 4px 0 0 16px; border-left: 2px solid var(--line, #e5e5e5); }
+#writing .essay-inline p { margin: 0 0 14px; line-height: 1.7; }
+#writing .essay-actions { font-size: 13px; color: var(--ink-3); }
+#writing .essay-close { font: inherit; background: none; border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; cursor: pointer; color: inherit; }

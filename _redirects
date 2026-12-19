@@ -1,0 +1,10 @@
+# Old addresses from the previous version of the site -> new pages (Cloudflare Pages reads this file)
+/essays.html   /writing.html  301
+/essays        /writing       301
+/contact.html  /links.html    301
+/contact       /links         301
+
+# Repo housekeeping files: never show them as pages
+/README.md      /  302
+/build_pdfs.py  /  302
+/.gitignore     /  302
